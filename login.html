@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Connexion - AutoCorp</title>
+
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+<div class="autocorp-logo-global" style="text-align:center;padding:10px;background:#fff;">
+  <a href="index.html" aria-label="AutoCorp - Accueil">
+    <img src="images/autocorp_logo.png" alt="AutoCorp - Driven by Future"
+         style="display:block;width:100%;max-width:240px;height:auto;margin:0 auto;">
+  </a>
+</div>
+
+
+  <div class="container">
+
+    <!-- Image -->
+    <div class="img">
+      <img src="images/login-car.jpg" alt="Véhicule AutoCorp">
+    </div>
+
+    <!-- Connexion -->
+    <div class="login">
+
+      <h2 class="title">Connexion</h2>
+
+      <h1>Auto<span>Corp</span></h1>
+
+      <p>Entrez vos informations pour vous connecter</p>
+
+      <form id="loginForm">
+
+        <div class="identifiants">
+
+          <label for="email">Adresse Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Votre adresse email"
+            autocomplete="email"
+            required
+          >
+
+          <label for="password">Mot de passe</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Votre mot de passe"
+            autocomplete="current-password"
+            required
+          >
+
+          <a href="mot-de-passe-oublie.html">
+            Mot de passe oublié ?
+          </a>
+
+        </div>
+
+        <button type="submit">
+          Connexion
+        </button>
+
+      </form>
+
+      <div class="link-2">
+        <p>
+          Vous n'avez pas de compte ?
+          <a href="inscription.html">Créer un compte</a>
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="auth.js"></script>
+
+
+<script src="social.js"></script>
+</body>
+</html>

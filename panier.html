@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Mon panier - AutoCorp</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <style>
+
+        /* ======================================
+           PANIER AUTOCORP
+        ====================================== */
+
+        .panier-page {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 110px 20px 40px;
+        }
+
+        .panier-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .panier-header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .panier-header p {
+            color: #666;
+        }
+
+
+        /* ======================================
+           CONTENU DU PANIER
+        ====================================== */
+
+        #panier {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+
+            background: #fff;
+
+            padding: 18px;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .cart-item img {
+            width: 130px;
+            height: 100px;
+
+            object-fit: cover;
+
+            border-radius: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .cart-item-info p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .cart-item-info .prix {
+            margin-top: 10px;
+
+            font-size: 18px;
+            font-weight: bold;
+
+            color: #111;
+        }
+
+        .cart-item-info button {
+            margin-top: 12px;
+
+            border: none;
+
+            background: #d90429;
+            color: white;
+
+            padding: 9px 15px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+        }
+
+        .cart-item-info button:hover {
+            background: #a60320;
+        }
+
+
+        /* ======================================
+           PANIER VIDE
+        ====================================== */
+
+        .panier-vide {
+            text-align: center;
+
+            background: #fff;
+
+            padding: 50px 20px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .panier-vide h2 {
+            margin-bottom: 10px;
+        }
+
+        .panier-vide p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .panier-vide a {
+            display: inline-block;
+
+            padding: 12px 20px;
+
+            background: #111;
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+        }
+
+
+        /* ======================================
+           RÉSUMÉ
+        ====================================== */
+
+        .cart-summary {
+            margin-top: 30px;
+
+            padding: 25px;
+
+            background: #fff;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 4px 18px rgba(0, 0, 0, 0.08);
+
+            text-align: right;
+        }
+
+        .cart-summary h2 {
+            margin-bottom: 20px;
+        }
+
+        #total {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+
+        /* ======================================
+           BOUTONS
+        ====================================== */
+
+        .cart-actions {
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 12px;
+
+            margin-top: 20px;
+
+            flex-wrap: wrap;
+        }
+
+        .cart-actions button,
+        .cart-actions a {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 12px 18px;
+
+            border-radius: 8px;
+
+            border: none;
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+            font-weight: 600;
+        }
+
+        .btn-continuer {
+            background: #eee;
+            color: #111;
+        }
+
+        .btn-vider {
+            background: #d90429;
+            color: white;
+        }
+
+        .btn-commander {
+            background: #111;
+            color: white;
+        }
+
+
+        /* ======================================
+           FENÊTRE CONFIRMATION
+        ====================================== */
+
+        .confirmation-overlay {
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(0, 0, 0, 0.65);
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            z-index: 9999;
+        }
+
+        .confirmation-overlay.active {
+            display: flex;
+        }
+
+        .confirmation-box {
+
+            width: 100%;
+
+            max-width: 400px;
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 28px 22px;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 40px rgba(0, 0, 0, 0.25);
+
+            animation: apparition 0.2s ease;
+        }
+
+        .confirmation-icon {
+
+            width: 60px;
+            height: 60px;
+
+            margin: 0 auto 15px;
+
+            border-radius: 50%;
+
+            background: #fff0f2;
+
+            color: #d90429;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 25px;
+        }
+
+        .confirmation-box h2 {
+
+            margin-bottom: 10px;
+
+            font-size: 22px;
+        }
+
+        .confirmation-box p {
+
+            color: #666;
+
+            line-height: 1.5;
+
+            margin-bottom: 25px;
+        }
+
+        .confirmation-actions {
+
+            display: flex;
+
+            gap: 10px;
+        }
+
+        .confirmation-actions button {
+
+            flex: 1;
+
+            border: none;
+
+            padding: 13px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+            font-size: 15px;
+        }
+
+        .btn-annuler-confirmation {
+
+            background: #eee;
+
+            color: #111;
+        }
+
+        .btn-confirmer-vider {
+
+            background: #d90429;
+
+            color: white;
+        }
+
+        @keyframes apparition {
+
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+
+        /* ======================================
+           MOBILE
+        ====================================== */
+
+        @media (max-width: 600px) {
+
+            .panier-page {
+                padding: 95px 12px 30px;
+            }
+
+            .panier-header h1 {
+                font-size: 25px;
+            }
+
+            .cart-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .cart-item img {
+                width: 100%;
+                height: 190px;
+            }
+
+            .cart-item-info {
+                width: 100%;
+            }
+
+            .cart-summary {
+                text-align: center;
+            }
+
+            .cart-actions {
+                flex-direction: column;
+            }
+
+            .cart-actions button,
+            .cart-actions a {
+                width: 100%;
+            }
+
+            .confirmation-actions {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+<div class="autocorp-logo-global" style="text-align:center;padding:10px;background:#fff;">
+  <a href="index.html" aria-label="AutoCorp - Accueil">
+    <img src="images/autocorp_logo.png" alt="AutoCorp - Driven by Future"
+         style="display:block;width:100%;max-width:240px;height:auto;margin:0 auto;">
+  </a>
+</div>
+
+
+
+    <!-- ======================================
+         HEADER
+    ====================================== -->
+
+    <header>
+
+        <div
+            class="logo"
+            onclick="window.location.href='index.html'"
+        >
+
+            <i class="fa-solid fa-car"></i>
+
+            <span>
+                AutoCorp
+            </span>
+
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">
+                Accueil
+            </a>
+
+            <a href="index.html#produits">
+                Véhicules
+            </a>
+
+            <a href="index.html#contact">
+                Contact
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ======================================
+         PANIER
+    ====================================== -->
+
+    <main class="panier-page">
+
+
+        <div class="panier-header">
+
+            <h1>
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                Mon panier
+
+            </h1>
+
+
+            <p>
+                Vérifiez les produits sélectionnés
+                avant de passer votre commande.
+            </p>
+
+        </div>
+
+
+        <!-- PRODUITS -->
+
+        <section id="panier"></section>
+
+
+        <!-- ==================================
+             RÉSUMÉ
+        ================================== -->
+
+        <section class="cart-summary">
+
+            <h2>
+                Résumé de la commande
+            </h2>
+
+
+            <p>
+
+                Total :
+
+                <strong id="total">
+                    Sur demande
+                </strong>
+
+            </p>
+
+
+            <div class="cart-actions">
+
+
+                <a
+                    href="index.html"
+                    class="btn-continuer"
+                >
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Continuer mes achats
+
+                </a>
+
+
+                <button
+                    type="button"
+                    class="btn-vider"
+                    onclick="ouvrirConfirmationPanier()"
+                >
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Vider le panier
+
+                </button>
+
+
+                <a
+                    href="checkout.html"
+                    class="btn-commander"
+                >
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Passer la commande
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================
+         FENÊTRE DE CONFIRMATION
+    ====================================== -->
+
+    <div
+        id="confirmationPanier"
+        class="confirmation-overlay"
+    >
+
+        <div class="confirmation-box">
+
+            <div class="confirmation-icon">
+
+                <i class="fa-solid fa-trash"></i>
+
+            </div>
+
+
+            <h2>
+                Vider le panier ?
+            </h2>
+
+
+            <p>
+                Voulez-vous vraiment supprimer
+                tous les produits de votre panier ?
+            </p>
+
+
+            <div class="confirmation-actions">
+
+                <button
+                    type="button"
+                    class="btn-annuler-confirmation"
+                    onclick="fermerConfirmationPanier()"
+                >
+                    Annuler
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn-confirmer-vider"
+                    onclick="confirmerViderPanier()"
+                >
+                    Vider le panier
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         SCRIPT AUTOCORP
+    ====================================== -->
+
+    <script src="script.js"></script>
+
+
+    <script>
+
+        function ouvrirConfirmationPanier() {
+
+            if (
+                typeof panier !== "undefined" &&
+                panier.length === 0
+            ) {
+
+                return;
+
+            }
+
+            const fenetre =
+                document.querySelector(
+                    "#confirmationPanier"
+                );
+
+            if (fenetre) {
+
+                fenetre.classList.add("active");
+
+            }
+
+        }
+
+
+        function fermerConfirmationPanier() {
+
+            const fenetre =
+                document.querySelector(
+                    "#confirmationPanier"
+                );
+
+            if (fenetre) {
+
+                fenetre.classList.remove("active");
+
+            }
+
+        }
+
+
+        function confirmerViderPanier() {
+
+            panier = [];
+
+            sauvegarderPanier();
+
+            localStorage.removeItem(
+                "produitCommande"
+            );
+
+            fermerConfirmationPanier();
+
+            afficherPanier();
+
+            mettreAJourTotalPanier();
+
+        }
+
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const fenetre =
+                    document.querySelector(
+                        "#confirmationPanier"
+                    );
+
+                if (!fenetre) {
+                    return;
+                }
+
+                fenetre.addEventListener(
+                    "click",
+                    function (event) {
+
+                        if (
+                            event.target === fenetre
+                        ) {
+
+                            fermerConfirmationPanier();
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+
+
+<script src="social.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AutoCorp - Gestion des produits</title>
+
+    <link
+        rel="stylesheet"
+        href="admin-produits.css"
+    >
+
+</head>
+
+<body>
+<div class="autocorp-logo-global" style="text-align:center;padding:10px;background:#fff;">
+  <a href="index.html" aria-label="AutoCorp - Accueil">
+    <img src="images/autocorp_logo.png" alt="AutoCorp - Driven by Future"
+         style="display:block;width:100%;max-width:240px;height:auto;margin:0 auto;">
+  </a>
+</div>
+
+
+    <!-- ======================================
+         EN-TÊTE
+    ======================================= -->
+
+    <header class="admin-header">
+
+        <div>
+
+            <h1>AutoCorp</h1>
+
+            <p>Gestion des produits</p>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <a
+                href="admin.html"
+                class="btn-retour"
+            >
+                ← Commandes
+            </a>
+
+            <button
+                id="btnDeconnexion"
+                class="btn-deconnexion"
+            >
+                Déconnexion
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================
+         CONTENU
+    ======================================= -->
+
+    <main class="admin-container">
+
+
+        <!-- ==================================
+             FORMULAIRE
+        =================================== -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2 id="titreFormulaire">
+                        Ajouter un produit
+                    </h2>
+
+                    <p>
+                        Ajoutez un nouveau produit
+                        dans le catalogue AutoCorp.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="messageAdmin"
+                class="message-admin"
+            ></div>
+
+
+            <form id="formProduit">
+
+
+                <!-- NOM -->
+
+                <div class="form-group">
+
+                    <label for="nom">
+                        Nom du produit
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nom"
+                        name="nom"
+                        placeholder="Ex : Moteur Iveco Cursor"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- CATÉGORIE -->
+
+                <div class="form-group">
+
+                    <label for="categorie">
+                        Catégorie
+                    </label>
+
+                    <select
+                        id="categorie"
+                        name="categorie"
+                        required
+                    >
+
+                        <option value="">
+                            Choisir une catégorie
+                        </option>
+
+                        <option value="moteurs">
+                            Moteurs
+                        </option>
+
+                        <option value="pieces">
+                            Pièces
+                        </option>
+
+                        <option value="boiteavitesse">
+                            Boîtes de vitesse
+                        </option>
+
+                        <option value="petitevoitures">
+                            Petites voitures
+                        </option>
+
+                        <option value="tracteurs">
+                            Tracteurs
+                        </option>
+
+                        <option value="semi-remorques">
+                            Semi-remorques
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="4"
+                        placeholder="Description du produit..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- PRIX -->
+
+                <div class="form-group">
+
+                    <label for="prix">
+                        Prix (FCFA)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="prix"
+                        name="prix"
+                        min="0"
+                        placeholder="Ex : 500000"
+                    >
+
+                </div>
+
+
+                <!-- SUR DEMANDE -->
+
+                <div class="form-check">
+
+                    <input
+                        type="checkbox"
+                        id="prixSurDemande"
+                        name="prixSurDemande"
+                    >
+
+                    <label for="prixSurDemande">
+                        Prix sur demande
+                    </label>
+
+                </div>
+
+
+                <!-- IMAGE -->
+
+                 <!-- IMAGE -->
+<div class="form-group">
+    <label for="image">
+        Image du produit
+    </label>
+
+    <input
+        type="file"
+        id="image"
+        name="image"
+        accept="image/jpeg,image/png,image/webp,image/gif"
+    >
+
+    <small>
+        Choisissez une image directement depuis votre téléphone.
+        JPG, PNG, WEBP ou GIF — 10 Mo maximum.
+    </small>
+
+    <div id="apercu-image" style="margin-top: 10px;"></div>
+</div>
+
+                <!-- DISPONIBILITÉ -->
+
+                <div class="form-check">
+
+                    <input
+                        type="checkbox"
+                        id="disponible"
+                        name="disponible"
+                        checked
+                    >
+
+                    <label for="disponible">
+                        Produit disponible
+                    </label>
+
+                </div>
+
+
+                <!-- BOUTONS -->
+
+            <!-- BOUTONS -->
+<div class="form-buttons">
+
+    <button
+        type="submit"
+        id="btnAjouter"
+        class="btn-principal"
+    >
+        ➕ Ajouter le produit
+    </button>
+
+    <button
+        type="button"
+        id="btnModifier"
+        class="btn-modifier"
+    >
+        ✏️ Modifier le produit
+    </button>
+
+    <button
+        type="button"
+        id="btnAnnuler"
+        class="btn-annuler"
+        style="display: none;"
+    >
+        Annuler
+    </button>
+
+</div>
+
+            </form>
+
+        </section>
+
+
+        <!-- ==================================
+             LISTE DES PRODUITS
+        =================================== -->
+
+        <section class="produits-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Produits
+                    </h2>
+
+                    <p>
+                        Catalogue actuel
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="btnActualiser"
+                    class="btn-actualiser"
+                >
+                    🔄 Actualiser
+                </button>
+
+            </div>
+
+
+            <div
+                id="listeProduits"
+                class="liste-produits"
+            >
+
+                <div class="chargement">
+                    Chargement des produits...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="admin-produits.js"></script>
+
+
+<script src="social.js"></script>
+</body>
+
+</html>

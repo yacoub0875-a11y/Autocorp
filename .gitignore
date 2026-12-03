@@ -1,0 +1,21 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+uploads/
+sauvegarde-avant-logo/
+sauvegarde-pages-social/
+
+*.bak
+*.bak-*
+.DS_Store
+
+# Fichiers temporaires
+/-H
+/-d
+*.before-*
+*.avant-*
+*.test-backup
+*.export-backup
+business-plan/AutoCorp_business_plan_backup_20261016_221106/

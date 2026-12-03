@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Business plan AutoCorp : commerce en ligne de pièces automobiles, moteurs, boîtes de vitesses, véhicules et équipements en Côte d'Ivoire.">
+  <meta name="theme-color" content="#102b46">
+  <title>Business plan | AutoCorp</title>
+  <link rel="stylesheet" href="css/business-plan.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="AutoCorp, accueil">
+      <span class="brand-mark">A</span><span>Auto<span class="accent">Corp</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ <span class="sr-only">Ouvrir le menu</span></button>
+    <nav id="mainNav" class="nav">
+      <a href="#resume">Résumé</a>
+      <a href="#marche">Marché</a>
+      <a href="#modele">Modèle économique</a>
+      <a href="#finances">Finances</a>
+      <a href="#plan">Plan d’action</a>
+      <button class="btn btn-small" id="printButton">Imprimer / PDF</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow">BUSINESS PLAN • CÔTE D’IVOIRE • 2026–2029</p>
+        <h1>Le commerce automobile,<br><span>plus simple et plus fiable.</span></h1>
+        <p class="hero-lead">AutoCorp ambitionne de connecter clients, garages, transporteurs et fournisseurs à travers une plateforme mobile de recherche, de commande et de mise en relation pour les pièces et équipements automobiles.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#resume">Découvrir le projet</a>
+          <button class="btn btn-outline" id="downloadButton">Télécharger ce business plan</button>
+        </div>
+        <p class="small muted">Document de travail destiné aux investisseurs et financeurs. Les prévisions sont des hypothèses à valider.</p>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-top"><span class="status-dot"></span> Projet en développement</div>
+        <div class="big-number">6 <span>familles d’offres</span></div>
+        <div class="mini-grid">
+          <div><strong>Pièces</strong><span>Détachées</span></div>
+          <div><strong>Moteurs</strong><span>Et boîtes</span></div>
+          <div><strong>Véhicules</strong><span>Petites voitures</span></div>
+          <div><strong>Équipements</strong><span>Tracteurs & semi-remorques</span></div>
+        </div>
+        <div class="panel-note">Approche recommandée : commencer léger, vérifier la demande et éviter le stock lourd.</div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Indicateurs prévisionnels">
+      <div><span>Budget de lancement illustratif</span><strong>500 000 <small>FCFA</small></strong></div>
+      <div><span>Objectif de transactions suivies — A1</span><strong>24 M <small>FCFA</small></strong></div>
+      <div><span>Horizon de projection</span><strong>3 <small>ans</small></strong></div>
+      <div><span>Technologie existante</span><strong>Node.js <small>+ MongoDB</small></strong></div>
+    </section>
+
+    <section class="section" id="resume">
+      <div class="section-heading">
+        <p class="eyebrow">01 • SYNTHÈSE</p>
+        <h2>Résumé exécutif</h2>
+        <p>Une plateforme automobile ivoirienne construite progressivement autour de la confiance, de la disponibilité confirmée et d’un suivi clair des commandes.</p>
+      </div>
+      <div class="two-col">
+        <article class="card">
+          <h3>Le problème à résoudre</h3>
+          <ul>
+            <li>Difficulté à identifier la bonne référence et sa compatibilité.</li>
+            <li>Disponibilité, état, prix et délais parfois peu transparents.</li>
+            <li>Temps perdu par les garages, chauffeurs et propriétaires de véhicules.</li>
+            <li>Besoin de trouver des moteurs, boîtes et équipements lourds sans immobiliser de stock coûteux.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>La réponse AutoCorp</h3>
+          <ul>
+            <li>Catalogue mobile et demandes de devis.</li>
+            <li>Disponibilité clairement indiquée : en stock, partenaire ou sur commande.</li>
+            <li>Prix, frais, délais, garantie et retours annoncés avant paiement.</li>
+            <li>Réseau de fournisseurs et partenaires de livraison contrôlés.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="callout"><strong>Positionnement recommandé :</strong> ne pas prétendre tout avoir en stock. Démarrer avec des pièces faciles à sourcer et utiliser l’approvisionnement sur commande ou l’intermédiation pour les produits de forte valeur.</div>
+    </section>
+
+    <section class="section" id="offre">
+      <div class="section-heading">
+        <p class="eyebrow">02 • OFFRE</p><h2>Les familles de produits</h2>
+        <p>Chaque catégorie doit être lancée avec une règle claire de disponibilité, de contrôle et de responsabilité.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card"><div class="product-icon">⚙</div><h3>Pièces détachées</h3><p>Références courantes, consommables et pièces recherchées.</p><span class="tag">Priorité de lancement</span></article>
+        <article class="product-card"><div class="product-icon">▣</div><h3>Moteurs</h3><p>Devis sur commande, état et compatibilité documentés.</p><span class="tag tag-blue">Sur commande</span></article>
+        <article class="product-card"><div class="product-icon">↔</div><h3>Boîtes de vitesses</h3><p>Recherche par code boîte, modèle et motorisation.</p><span class="tag tag-blue">Sur commande</span></article>
+        <article class="product-card"><div class="product-icon">🚗</div><h3>Petites voitures</h3><p>Annonces de partenaires et mise en relation vérifiée.</p><span class="tag tag-violet">Intermédiation</span></article>
+        <article class="product-card"><div class="product-icon">🚜</div><h3>Tracteurs</h3><p>Devis, sourcing spécialisé et organisation du transport.</p><span class="tag tag-violet">Intermédiation</span></article>
+        <article class="product-card"><div class="product-icon">▰</div><h3>Semi-remorques</h3><p>Offres B2B, vérification documentaire et logistique.</p><span class="tag tag-violet">Intermédiation</span></article>
+      </div>
+    </section>
+
+    <section class="section" id="marche">
+      <div class="section-heading">
+        <p class="eyebrow">03 • MARCHÉ</p><h2>Étude de marché et clients</h2>
+        <p>Le potentiel doit être confirmé par une enquête terrain. Les volumes de ventes ci-dessous sont des objectifs de pilotage, pas une mesure déjà prouvée du marché.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Segments prioritaires</h3>
+          <div class="segment"><span class="segment-icon">🔧</span><div><strong>Garages et mécaniciens</strong><p>Références fiables, réponse rapide et commandes répétées.</p></div></div>
+          <div class="segment"><span class="segment-icon">🚚</span><div><strong>Chauffeurs et petites flottes</strong><p>Réduire l’immobilisation et les dépenses imprévues.</p></div></div>
+          <div class="segment"><span class="segment-icon">🏢</span><div><strong>Transporteurs et entreprises</strong><p>Devis B2B, moteurs, boîtes et pièces de véhicules lourds.</p></div></div>
+          <div class="segment"><span class="segment-icon">👤</span><div><strong>Particuliers</strong><p>Compatibilité, prix clair et accompagnement avant commande.</p></div></div>
+          <div class="segment"><span class="segment-icon">🌾</span><div><strong>Agriculteurs et exploitants</strong><p>Équipements et pièces de tracteurs via partenaires spécialisés.</p></div></div>
+        </div>
+        <div class="card">
+          <h3>Validation en 30 jours</h3>
+          <ol>
+            <li>Interroger 20 garages/mécaniciens, 10 chauffeurs ou propriétaires et 5 entreprises.</li>
+            <li>Identifier les 10 références les plus demandées et les prix habituels.</li>
+            <li>Comparer trois fournisseurs pour chaque référence prioritaire.</li>
+            <li>Tester un catalogue de 20 à 40 offres réellement sourçables.</li>
+            <li>Mesurer demandes, devis, commandes payées, marges et motifs de refus.</li>
+          </ol>
+          <p class="small muted">La validation doit remplacer les hypothèses du présent document par des données réelles.</p>
+        </div>
+      </div>
+      <div class="callout neutral"><strong>Contexte numérique :</strong> DataReportal estimait 12,8 millions d’internautes en Côte d’Ivoire au début de 2025. C’est un indicateur de portée numérique potentielle, pas une preuve de demande pour AutoCorp. Source : <a href="https://datareportal.com/reports/digital-2025-cote-divoire" target="_blank" rel="noopener">Digital 2025: Côte d’Ivoire</a>.</div>
+    </section>
+
+    <section class="section" id="concurrence">
+      <div class="section-heading"><p class="eyebrow">04 • POSITIONNEMENT</p><h2>Concurrence et avantage concurrentiel</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Alternative actuelle</th><th>Limite à vérifier sur le terrain</th><th>Réponse AutoCorp</th></tr></thead><tbody>
+        <tr><td>Magasins et importateurs</td><td>Stock ou horaires parfois limités</td><td>Recherche auprès de plusieurs fournisseurs et demande à distance</td></tr>
+        <tr><td>Vendeurs sur réseaux sociaux</td><td>Informations ou garanties variables</td><td>Fiches structurées, statut de stock et conditions écrites</td></tr>
+        <tr><td>Casses et pièces d’occasion</td><td>Compatibilité et état à confirmer</td><td>Informations d’état, photos réelles et contrôle avant expédition</td></tr>
+        <tr><td>Petites annonces généralistes</td><td>Vérification inégale des vendeurs</td><td>Intermédiation prudente et documents vérifiés selon la transaction</td></tr>
+      </tbody></table></div>
+      <p class="muted small">Ne pas affirmer qu’AutoCorp est moins cher ou plus rapide sans comparaison de prix, délais et qualité menée sur le marché local.</p>
+    </section>
+
+    <section class="section" id="modele">
+      <div class="section-heading"><p class="eyebrow">05 • REVENUS</p><h2>Modèle économique</h2><p>Combiner plusieurs sources de revenus tout en limitant les immobilisations de trésorerie.</p></div>
+      <div class="three-col">
+        <article class="card"><div class="number-badge">01</div><h3>Marge sur pièces</h3><p>AutoCorp achète auprès d’un fournisseur et revend lorsque le coût complet, la disponibilité et le risque de retour sont maîtrisés.</p></article>
+        <article class="card"><div class="number-badge">02</div><h3>Commission</h3><p>Pour moteurs, boîtes, voitures et équipements lourds, commission écrite ou frais d’intermédiation convenus à l’avance.</p></article>
+        <article class="card"><div class="number-badge">03</div><h3>Services B2B</h3><p>À moyen terme : sourcing urgent, contrats de fourniture aux garages et flottes, services professionnels si la demande est démontrée.</p></article>
+      </div>
+      <h3 class="subheading">Fourchettes de marge à tester — non garanties</h3>
+      <div class="table-wrap"><table><thead><tr><th>Type d’offre</th><th>Hypothèse de départ</th><th>Condition</th></tr></thead><tbody>
+        <tr><td>Pièces courantes</td><td>15–25 % de marge brute</td><td>Comparer le prix local et le coût complet livré</td></tr>
+        <tr><td>Pièces rares / sourcing</td><td>Frais ou marge négociée</td><td>Devis et délai confirmés</td></tr>
+        <tr><td>Moteurs / boîtes</td><td>8–15 % ou commission négociée</td><td>État, compatibilité et garantie écrits</td></tr>
+        <tr><td>Véhicules / équipements lourds</td><td>Commission contractuelle</td><td>Éviter l’achat de stock au lancement</td></tr>
+      </tbody></table></div>
+      <p class="small muted">La marge brute est calculée sur le prix de vente. Elle ne doit pas être confondue avec la majoration appliquée au coût d’achat.</p>
+    </section>
+
+    <section class="section" id="marketing">
+      <div class="section-heading"><p class="eyebrow">06 • ACQUISITION</p><h2>Stratégie commerciale</h2></div>
+      <div class="two-col">
+        <article class="card">
+          <h3>Canaux de lancement</h3>
+          <ul>
+            <li><strong>Site AutoCorp :</strong> catalogue, demandes de devis, panier, commandes et suivi.</li>
+            <li><strong>WhatsApp Business :</strong> conseil, confirmation de compatibilité et devis.</li>
+            <li><strong>Facebook :</strong> fiches produit vérifiées, conseils et vidéos courtes.</li>
+            <li><strong>Prospection directe :</strong> garages, mécaniciens, transporteurs et exploitants.</li>
+            <li><strong>Recommandation :</strong> développer la fidélité des clients professionnels.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Règles commerciales</h3>
+          <ul>
+            <li>Confirmer le stock auprès du fournisseur avant paiement.</li>
+            <li>Afficher produit, état, prix, frais, délai, garantie et retours.</li>
+            <li>Envoyer un devis écrit et conserver les preuves.</li>
+            <li>Ne pas accorder de crédit au démarrage sans évaluation.</li>
+            <li>Tester la publicité avec un plafond et arrêter si la marge ne la couvre pas.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="callout"><strong>Message de marque proposé :</strong> « AutoCorp vous aide à trouver la bonne pièce ou le bon équipement, avec disponibilité confirmée, prix clair et suivi de commande. »</div>
+    </section>
+
+    <section class="section" id="operations">
+      <div class="section-heading"><p class="eyebrow">07 • EXÉCUTION</p><h2>Opérations et équipe</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Rôle</th><th>Au lancement</th><th>Responsabilités</th></tr></thead><tbody>
+        <tr><td>Fondateur / responsable</td><td>Interne</td><td>Fournisseurs, prix, commandes, trésorerie et service client</td></tr>
+        <tr><td>Développement web</td><td>Fondateur ou prestataire ponctuel</td><td>Corrections, sauvegardes, sécurité et suivi des erreurs</td></tr>
+        <tr><td>Fournisseurs</td><td>Partenaires externes</td><td>Disponibilité, qualité, délais, retours et documents</td></tr>
+        <tr><td>Livraison / inspection</td><td>À la demande</td><td>Tarifs annoncés, vérification et preuve de remise</td></tr>
+        <tr><td>Comptable / conseiller juridique</td><td>Intervention ponctuelle</td><td>Formalités, fiscalité, contrats et conformité</td></tr>
+      </tbody></table></div>
+      <h3 class="subheading">Flux d’une commande</h3>
+      <div class="steps">
+        <div><span>1</span><strong>Demande</strong><p>Référence et caractéristiques du véhicule.</p></div>
+        <div><span>2</span><strong>Vérification</strong><p>Stock, compatibilité, état, prix et délai.</p></div>
+        <div><span>3</span><strong>Devis</strong><p>Conditions acceptées par le client.</p></div>
+        <div><span>4</span><strong>Paiement</strong><p>Selon les conditions documentées.</p></div>
+        <div><span>5</span><strong>Livraison</strong><p>Contrôle et preuve de remise.</p></div>
+        <div><span>6</span><strong>Suivi</strong><p>Retour client et gestion des réclamations.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="tech">
+      <div class="section-heading"><p class="eyebrow">08 • TECHNOLOGIE</p><h2>Développement du site sur Android</h2><p>Le site et la base MongoDB existent déjà. La priorité est la fiabilité du parcours d’achat, pas l’ajout de fonctionnalités secondaires.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Priorité</th><th>Travail</th><th>Validation</th></tr></thead><tbody>
+        <tr><td><span class="priority p0">P0</span></td><td>Tester inscription, connexion, panier, checkout, commandes et annulation</td><td>Parcours complet testé sur Android</td></tr>
+        <tr><td><span class="priority p0">P0</span></td><td>Vérifier les statuts et champs obligatoires des commandes</td><td>Pas d’erreur de validation lors de l’annulation</td></tr>
+        <tr><td><span class="priority p0">P0</span></td><td>Protéger les routes admin et valider les données côté serveur</td><td>Un client ne peut pas exécuter une action admin</td></tr>
+        <tr><td><span class="priority p0">P0</span></td><td>Garder secrets et clés dans .env, hors du dépôt Git</td><td>Aucun secret publié</td></tr>
+        <tr><td><span class="priority p1">P1</span></td><td>Sauvegardes MongoDB et test de restauration</td><td>Restauration réellement testée</td></tr>
+        <tr><td><span class="priority p1">P1</span></td><td>Journaux d’erreur sans mots de passe ni tokens</td><td>Diagnostic sûr et utile</td></tr>
+        <tr><td><span class="priority p2">P2</span></td><td>Notifications, tableaux de marge et automatisations</td><td>Après validation du volume de commandes</td></tr>
+      </tbody></table></div>
+      <p class="small muted">Depuis Android/Termux : sauvegarder avant chaque changement, modifier une fonctionnalité à la fois, tester localement et garder une version stable. Ne jamais stocker les données de carte bancaire dans AutoCorp ; choisir un prestataire de paiement approprié avant d’activer les paiements en ligne.</p>
+    </section>
+
+    <section class="section" id="finances">
+      <div class="section-heading"><p class="eyebrow">09 • FINANCEMENT</p><h2>Budget et prévisions financières</h2><p>Montants en FCFA. Toutes les projections sont illustratives et doivent être recalculées à partir des coûts réels.</p></div>
+      <div class="finance-cards">
+        <article class="finance-card"><span>Budget de lancement</span><strong>500 000</strong><small>FCFA — scénario indicatif</small></article>
+        <article class="finance-card"><span>Transactions suivies A1</span><strong>24 000 000</strong><small>FCFA — objectif, pas revenu net</small></article>
+        <article class="finance-card"><span>Résultat A1 après rémunération cible complète</span><strong>−1 440 000</strong><small>FCFA — scénario avec 50 000 FCFA versés chaque mois</small></article>
+      </div>
+      <h3 class="subheading">Répartition indicative du budget de départ</h3>
+      <div class="table-wrap"><table><thead><tr><th>Poste</th><th>Montant FCFA</th><th>Commentaire</th></tr></thead><tbody>
+        <tr><td>Formalités et conseil de base</td><td>40 000</td><td>Provision, à confirmer selon la forme juridique</td></tr>
+        <tr><td>Domaine, hébergement, e-mail et outils</td><td>60 000</td><td>À ajuster selon les services déjà payés</td></tr>
+        <tr><td>Fiches produits et supports</td><td>30 000</td><td>Photos et informations fiables</td></tr>
+        <tr><td>Prospection et communication</td><td>70 000</td><td>Déplacements, appels et tests marketing</td></tr>
+        <tr><td>Fonds de roulement opérationnel</td><td>200 000</td><td>Réserve de fonctionnement ; distinguer les acomptes clients</td></tr>
+        <tr><td>Réserve retours et imprévus</td><td>100 000</td><td>À ne pas dépenser en publicité</td></tr>
+        <tr class="total-row"><td>Total</td><td>500 000</td><td>Hypothèse de travail</td></tr>
+      </tbody></table></div>
+      <h3 class="subheading">Prévisions financières sur 3 ans — modèle mixte</h3>
+      <p class="small muted">Hypothèses illustratives : 60 % des transactions en ventes directes de pièces et 40 % en transactions partenaires. Commission partenaire : 8 %. Ces proportions doivent être validées par les ventes réelles.</p>
+      <div class="table-wrap"><table><thead><tr><th>Indicateur</th><th>Année 1</th><th>Année 2</th><th>Année 3</th></tr></thead><tbody>
+        <tr><td>Valeur totale des transactions suivies</td><td>24 000 000</td><td>42 000 000</td><td>66 000 000</td></tr>
+        <tr><td>Ventes directes de pièces (60 %)</td><td>14 400 000</td><td>25 200 000</td><td>39 600 000</td></tr>
+        <tr><td>Transactions des partenaires (40 %)</td><td>9 600 000</td><td>16 800 000</td><td>26 400 000</td></tr>
+        <tr><td>Marge brute sur les ventes directes</td><td>18 %</td><td>20 %</td><td>21 %</td></tr>
+        <tr><td>Marge brute estimée sur les pièces</td><td>2 592 000</td><td>5 040 000</td><td>8 316 000</td></tr>
+        <tr><td>Commission sur transactions partenaires</td><td>8 %</td><td>8 %</td><td>8 %</td></tr>
+        <tr><td>Revenus de commissions estimés</td><td>768 000</td><td>1 344 000</td><td>2 112 000</td></tr>
+        <tr><td>Contribution totale avant charges</td><td>3 360 000</td><td>6 384 000</td><td>10 428 000</td></tr>
+        <tr><td>Frais fixes d’exploitation</td><td>3 000 000</td><td>4 800 000</td><td>6 000 000</td></tr>
+        <tr><td>Coûts variables commerciaux / opérationnels</td><td>1 200 000</td><td>2 100 000</td><td>3 300 000</td></tr>
+        <tr class="total-row"><td>Résultat estimé (A1 après rémunération cible ; A2-A3 hors rémunération)</td><td>-1 440 000</td><td>-516 000*</td><td>1 128 000*</td></tr>
+      </tbody></table></div>
+      <p class="small muted">Ces résultats sont des projections, pas des bénéfices garantis. En année 1, le résultat de -1 440 000 FCFA suppose que 50 000 FCFA sont versés chaque mois pendant 12 mois. Si la trésorerie ne le permet pas, le montant réellement versé sera inférieur et le résultat s’améliorera du montant non versé. Les résultats des années 2 et 3 excluent toute rémunération du fondateur (*). Les impôts, intérêts et amortissements ne sont pas inclus. Pour les transactions partenaires, seul le revenu de commission est comptabilisé. Vérifier les coûts variables pour éviter tout double comptage.</p>
+
+      <h3 class="subheading">Scénarios de contribution — année 1</h3>
+      <p class="small muted">Calculs illustratifs avec 60 % de ventes directes et 40 % de transactions partenaires. Les montants sont calculés avant les charges d'exploitation.</p>
+      <div class="table-wrap"><table><thead><tr><th>Scénario</th><th>Transactions suivies</th><th>Marge brute sur pièces</th><th>Commissions</th><th>Contribution avant charges</th></tr></thead><tbody>
+        <tr><td>Prudent</td><td>12 000 000</td><td>1 080 000</td><td>384 000</td><td>1 464 000</td></tr>
+        <tr><td>Central</td><td>24 000 000</td><td>2 592 000</td><td>768 000</td><td>3 360 000</td></tr>
+        <tr><td>Favorable</td><td>36 000 000</td><td>4 320 000</td><td>1 152 000</td><td>5 472 000</td></tr>
+      </tbody></table></div>
+
+      <div class="calculator card" id="simulateur-financier">
+        <div>
+          <p class="eyebrow">SIMULATEUR FINANCIER</p>
+          <h3 class="subheading">Estime la rentabilité mensuelle d’AutoCorp</h3>
+          <p class="muted small">Modifie les hypothèses. Les résultats sont des estimations, pas des garanties de bénéfice.</p>
+        </div>
+
+        <div class="calc-fields">
+          <label>Ventes mensuelles de pièces revendues (FCFA)
+            <input id="directSales" type="number" min="0" step="10000" value="1000000" inputmode="numeric">
+          </label>
+
+          <label>Marge brute sur ces ventes (%)
+            <input id="directMargin" type="number" min="0" max="100" step="0.5" value="18" inputmode="decimal">
+          </label>
+
+          <label>Transactions mensuelles des partenaires (FCFA)
+            <input id="partnerVolume" type="number" min="0" step="10000" value="500000" inputmode="numeric">
+          </label>
+
+          <label>Commission AutoCorp sur les transactions partenaires (%)
+            <input id="partnerCommission" type="number" min="0" max="100" step="0.5" value="8" inputmode="decimal">
+          </label>
+
+          <label>Charges fixes mensuelles (FCFA)
+            <input id="fixedCosts" type="number" min="0" step="10000" value="250000" inputmode="numeric">
+          </label>
+
+          <label>Autres coûts variables mensuels (FCFA)
+            <input id="variableCosts" type="number" min="0" step="10000" value="100000" inputmode="numeric">
+          </label>
+          <label>Rémunération mensuelle cible du fondateur (FCFA)
+            <input id="remunerationTarget" type="number" min="0" step="5000" value="50000" inputmode="numeric">
+          </label>
+          <label>Trésorerie disponible pour cette rémunération ce mois-ci (FCFA)
+            <input id="cashAvailable" type="number" min="0" step="5000" value="0" inputmode="numeric">
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th>Mar​​ge brute sur les ventes directes</th><td id="directGrossProfit">180 000 FCFA</td></tr>
+              <tr><th>Commissions perçues</th><td id="commissionRevenue">40 000 FCFA</td></tr>
+              <tr><th>Total avant charges</th><td id="totalContribution">220 000 FCFA</td></tr>
+              <tr><th>Charges d’exploitation hors rémunération</th><td id="operatingExpenses">350 000 FCFA</td></tr>
+              <tr><th>Rémunération mensuelle cible</th><td id="remunerationTargetDisplay">50 000 FCFA</td></tr>
+              <tr><th>Rémunération réellement versable</th><td id="remunerationPaid">0 FCFA</td></tr>
+              <tr><th>Charges totales, rémunération incluse</th><td id="totalExpenses">350 000 FCFA</td></tr>
+              <tr class="total-row"><th>Résultat mensuel après rémunération versée</th><td id="monthlyResult">−130 000 FCFA</td></tr>
+              <tr>
+  <th>Transactions totales nécessaires à l’équilibre</th>
+  <td id="breakEvenVolume">Calcul en cours</td>
+</tr>
+<tr>
+  <th>Transactions totales avec rémunération cible</th>
+  <td id="targetVolume">Calcul en cours</td>
+</tr>
+<tr>
+  <th>Transactions totales pour 100 000 FCFA de bénéfice</th>
+  <td id="profitTargetVolume">Calcul en cours</td>
+</tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="financeStatus" class="calc-result" role="status" aria-live="polite">Estimation : perte mensuelle de 130 000 FCFA.</p>
+        <p class="muted small">Ce modèle simplifié ne comprend pas les impôts, intérêts, amortissements ni rémunération complète du fondateur. Le point mort suppose que les autres hypothèses restent constantes. Fais valider le modèle comptable par un professionnel.</p>
+      </div>
+    </section>
+
+    <section class="section" id="risques">
+      <div class="section-heading"><p class="eyebrow">10 • MAÎTRISE</p><h2>Risques et réponses</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Risque</th><th>Conséquence</th><th>Mesure de réduction</th></tr></thead><tbody>
+        <tr><td>Fournisseur frauduleux</td><td>Perte et réputation</td><td>Vérifier l’identité, commencer petit, conserver les preuves</td></tr>
+        <tr><td>Erreur de compatibilité</td><td>Retour et frais</td><td>Collecter les caractéristiques et faire confirmer la référence</td></tr>
+        <tr><td>Stock indisponible</td><td>Retard ou remboursement</td><td>Confirmer avant paiement et afficher le statut réel</td></tr>
+        <tr><td>Marge trop faible</td><td>Ventes non rentables</td><td>Calculer le coût complet par commande</td></tr>
+        <tr><td>Faible volume</td><td>Manque de trésorerie</td><td>Enquête terrain, coûts variables et priorité aux clients récurrents</td></tr>
+        <tr><td>Perte de données</td><td>Commandes et comptes perturbés</td><td>Sauvegardes et restauration testée</td></tr>
+        <tr><td>Litige paiement/livraison</td><td>Remboursement ou conflit</td><td>Conditions écrites, prestataire adapté et preuve de remise</td></tr>
+        <tr><td>Non-conformité</td><td>Sanction ou blocage</td><td>Vérifier les formalités, contrats, fiscalité et règles de vente à distance</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="section" id="indicateurs">
+      <div class="section-heading"><p class="eyebrow">11 • PILOTAGE</p><h2>Indicateurs à suivre</h2></div>
+      <div class="kpi-grid">
+        <div class="kpi"><strong>Demandes qualifiées</strong><span>Chaque semaine</span></div>
+        <div class="kpi"><strong>Devis → commandes payées</strong><span>Chaque semaine</span></div>
+        <div class="kpi"><strong>Marge par commande</strong><span>À chaque vente</span></div>
+        <div class="kpi"><strong>Délai de livraison</strong><span>Chaque mois</span></div>
+        <div class="kpi"><strong>Taux de retours/erreurs</strong><span>Chaque mois</span></div>
+        <div class="kpi"><strong>Clients professionnels actifs</strong><span>Chaque mois</span></div>
+        <div class="kpi"><strong>Coût d’acquisition client</strong><span>Par campagne</span></div>
+        <div class="kpi"><strong>Trésorerie disponible</strong><span>Chaque semaine</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="plan">
+      <div class="section-heading"><p class="eyebrow">12 • EXÉCUTION</p><h2>Plan d’action sur 12 mois</h2></div>
+      <div class="timeline">
+        <div class="timeline-item"><span class="timeline-date">Semaines 1–2</span><div><h3>Sécuriser les fondations</h3><p>Sauvegarde du site, tests de commande, politique de retour et registre financier.</p></div></div>
+        <div class="timeline-item"><span class="timeline-date">Semaines 3–4</span><div><h3>Valider le marché</h3><p>35 entretiens, comparaison de fournisseurs et sélection des premières références.</p></div></div>
+        <div class="timeline-item"><span class="timeline-date">Mois 2–3</span><div><h3>Tester les premières ventes</h3><p>Offres vérifiées, devis, commandes suivies et analyse des marges.</p></div></div>
+        <div class="timeline-item"><span class="timeline-date">Mois 4–6</span><div><h3>Stabiliser le réseau</h3><p>Développer 5 à 10 fournisseurs fiables et un noyau de clients professionnels.</p></div></div>
+        <div class="timeline-item"><span class="timeline-date">Mois 7–9</span><div><h3>Développer ce qui fonctionne</h3><p>Renforcer les catégories rentables et tester une publicité avec un plafond de dépense.</p></div></div>
+        <div class="timeline-item"><span class="timeline-date">Mois 10–12</span><div><h3>Préparer l’année 2</h3><p>Bilan financier, révision des prix et décision d’investissement basée sur les résultats.</p></div></div>
+      </div>
+      <div class="callout"><strong>Règle de gestion :</strong> ne pas embaucher à temps plein, louer un local ou acheter un stock lourd sur la seule base du scénario favorable. Attendre des données fiables et une trésorerie suffisante.</div>
+    </section>
+
+    <section class="section" id="financement">
+      <div class="section-heading"><p class="eyebrow">13 • INVESTISSEURS</p><h2>Comment présenter AutoCorp à un financeur</h2><p>Le dossier gagnera en crédibilité si chaque demande de financement est liée à une dépense vérifiable et à un résultat mesurable.</p></div>
+      <div class="two-col">
+        <article class="card"><h3>Utilisation possible des fonds</h3><ul><li>Fonds de roulement des commandes et livraisons.</li><li>Amélioration de la sécurité et de la fiabilité du site.</li><li>Acquisition de clients professionnels.</li><li>Contrôle qualité, inspection et documentation des produits.</li><li>Réserve pour retours et imprévus.</li></ul></article>
+        <article class="card"><h3>Pièces à préparer avant de solliciter un financement</h3><ul><li>Devis fournisseurs et preuves de conditions négociées.</li><li>Résultats de l’enquête client et premières commandes réelles.</li><li>Budget mensuel et relevé de trésorerie.</li><li>Statut juridique et documents d’entreprise, selon le cas.</li><li>Indicateurs : conversion, marge, retours et clients récurrents.</li></ul></article>
+      </div>
+      <p class="small muted">Ne présente pas les projections comme des résultats réalisés. Sépare clairement les données réelles, les objectifs et les hypothèses.</p>
+    </section>
+
+    <section class="section" id="legal">
+      <div class="section-heading"><p class="eyebrow">14 • CONFORMITÉ</p><h2>Cadre administratif et références</h2></div>
+      <p>La forme juridique, les obligations fiscales, les règles de vente à distance, la protection des données et les documents requis pour les véhicules doivent être vérifiés auprès des organismes compétents et d’un professionnel. Les frais et démarches peuvent évoluer.</p>
+      <div class="source-list">
+        <a href="https://www.cepici.gouv.ci/creation_entreprise" target="_blank" rel="noopener"><strong>CEPICI — Création d’entreprise</strong><span>Formalités et informations administratives.</span></a>
+        <a href="https://www.cepici.ci/faq" target="_blank" rel="noopener"><strong>CEPICI — FAQ</strong><span>Questions pratiques sur les démarches.</span></a>
+        <a href="https://datareportal.com/reports/digital-2025-cote-divoire" target="_blank" rel="noopener"><strong>DataReportal — Digital 2025: Côte d’Ivoire</strong><span>Repères sur le contexte numérique.</span></a>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p class="eyebrow">AUTOCORP • FEUILLE DE ROUTE</p>
+      <h2>Grandir avec des preuves,<br>pas avec des suppositions.</h2>
+      <p>La priorité est de devenir fiable, rentable commande par commande, puis de réinvestir dans les catégories qui prouvent leur demande.</p>
+      <a class="btn" href="#accueil">Retour en haut</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> AutoCorp — Business plan de travail</span>
+    <span>Prévisions indicatives • Montants en FCFA</span>
+  </footer>
+  <script src="js/business-plan.js?v=6"></script>
+<script>
+(function () {
+  function actualiserObjectifs() {
+    const lire = id => {
+      const element = document.getElementById(id);
+      return element ? Number(element.value) : NaN;
+    };
+
+    const ventes = lire("directSales");
+    const marge = lire("directMargin");
+    const partenaires = lire("partnerVolume");
+    const commission = lire("partnerCommission");
+    const charges = lire("fixedCosts") + lire("variableCosts");
+    const remuneration = lire("remunerationTarget");
+    const tresorerie = lire("cashAvailable");
+
+    const ids = [
+      "breakEvenVolume",
+      "targetVolume",
+      "profitTargetVolume"
+    ];
+
+    const nombres = [
+      ventes, marge, partenaires, commission,
+      charges, remuneration, tresorerie
+    ];
+
+    if (nombres.some(n => !Number.isFinite(n) || n < 0) ||
+        marge > 100 || commission > 100) {
+      return;
+    }
+
+    const volume = ventes + partenaires;
+    const contribution =
+      ventes * marge / 100 +
+      partenaires * commission / 100;
+
+    const taux = volume > 0 ? contribution / volume : 0;
+    const remunerationPayee = Math.min(remuneration, tresorerie);
+
+    const objectifs = [
+      (charges + remunerationPayee) / taux,
+      (charges + remuneration) / taux,
+      (charges + remuneration + 100000) / taux
+    ];
+
+    const format = n =>
+      Math.ceil(n).toLocaleString("fr-FR") + " FCFA";
+
+    ids.forEach((id, i) => {
+      const cellule = document.getElementById(id);
+      if (cellule) {
+        cellule.textContent = taux > 0
+          ? format(objectifs[i])
+          : "Impossible avec ces taux";
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", actualiserObjectifs);
+
+  [
+    "directSales", "directMargin", "partnerVolume",
+    "partnerCommission", "fixedCosts", "variableCosts",
+    "remunerationTarget", "cashAvailable"
+  ].forEach(id => {
+    const champ = document.getElementById(id);
+    if (champ) champ.addEventListener("input", actualiserObjectifs);
+  });
+
+  actualiserObjectifs();
+})();
+</script>
+</body>
+</html>

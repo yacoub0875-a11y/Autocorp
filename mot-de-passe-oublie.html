@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mot de passe oublié - AutoCorp</title>
+
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+<div class="autocorp-logo-global" style="text-align:center;padding:10px;background:#fff;">
+  <a href="index.html" aria-label="AutoCorp - Accueil">
+    <img src="images/autocorp_logo.png" alt="AutoCorp - Driven by Future"
+         style="display:block;width:100%;max-width:240px;height:auto;margin:0 auto;">
+  </a>
+</div>
+
+
+  <div class="container">
+
+    <!-- Image -->
+    <div class="img">
+      <img
+        src="images/login-car.jpg"
+        alt="Véhicule AutoCorp"
+      >
+    </div>
+
+
+    <!-- Formulaire -->
+    <div class="login">
+
+      <h2 class="title">Mot de passe oublié</h2>
+
+      <h1>Auto<span>Corp</span></h1>
+
+      <p>
+        Entrez votre adresse email pour récupérer votre compte.
+      </p>
+
+
+      <form id="forgotPasswordForm">
+
+        <div class="identifiants">
+
+          <label for="email">
+            Adresse Email
+          </label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="exemple@gmail.com"
+            autocomplete="email"
+            required
+          >
+
+          <button type="submit">
+            Réinitialiser le mot de passe
+          </button>
+
+        </div>
+
+      </form>
+
+
+      <!-- Retour connexion -->
+      <div class="link-2">
+
+        <p>
+          Vous vous souvenez de votre mot de passe ?
+          <a href="login.html">
+            Se connecter
+          </a>
+        </p>
+
+      </div>
+
+
+      <!-- Retour inscription -->
+      <div class="link-2">
+
+        <p>
+          Vous n'avez pas encore de compte ?
+          <a href="inscription.html">
+            Créer un compte
+          </a>
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script src="auth.js"></script>
+
+
+<script src="social.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1279 @@
+<!DOCTYPE html>  <html lang="fr">  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Moteurs - Autocorp</title>    <link rel="stylesheet" href="style.css">    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  >
+</head>  <body>
+<div class="autocorp-logo-global" style="text-align:center;padding:10px;background:#fff;">
+  <a href="index.html" aria-label="AutoCorp - Accueil">
+    <img src="images/autocorp_logo.png" alt="AutoCorp - Driven by Future"
+         style="display:block;width:100%;max-width:240px;height:auto;margin:0 auto;">
+  </a>
+</div>
+    <!-- ================= HEADER ================= -->    <header>
+    <div class="logo">  <h3>Auto<span>Corp</span></h3>
+
+<nav>
+  <ul>
+
+    <li>
+      <a href="index.html">Accueil</a>
+    </li>
+
+    <li>
+      <a href="mailto:yacoub0875@gmail.com">
+        Contact
+      </a>
+    </li>
+
+    <li>
+      <a href="#">Ventes</a>
+    </li>
+
+  </ul>
+</nav>
+
+  </div>  <div class="logo">
+  <i class="fa-solid fa-truck-fast"></i>
+</div>
+<!-- Panier -->
+<button
+  class="carte"
+  type="button"
+  onclick="ouvrirPanier()"
+>
+  <i class="fa-solid fa-cart-shopping"></i>
+  <span class="nombre">0</span>
+</button>
+
+<!-- Favoris -->
+<button
+  class="love"
+  type="button"
+  onclick="ouvrirFavoris()"
+>
+  <i class="fa-regular fa-heart"></i>
+</button>
+
+  </header>    <!-- ================= RECHERCHE ================= -->    <form class="form-recherche">  <input
+  type="text"
+  name="nom"
+  class="recherche"
+  placeholder="Chercher un moteur..."
+>
+
+<button type="submit">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</button>
+
+  </form>    <!-- ================= PRODUITS ================= -->    <main>
+    <!-- Fil d'Ariane -->  <section class="filtre">
+
+  <div class="breadcrumb">
+
+    <a href="index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Accueil</span>
+    </a>
+
+    <i class="fa-solid fa-chevron-right"></i>
+
+    <span>Moteurs</span>
+
+  </div>
+
+
+  <!-- Bouton filtre -->
+
+  <div class="filtre-vrai">
+
+    <button
+      type="button"
+      id="btnFiltre"
+    >
+      <i class="fa-solid fa-filter"></i>
+      Filtre
+    </button>
+
+  </div>
+
+</section>
+
+<section id="album">
+
+
+  <!-- PRODUIT 1 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/1655_5040879224698.jpg"
+      alt="Moteur"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> À préciser</p>
+      <p><strong>Modèle :</strong> À préciser</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 2 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/1655_7372345103221.jpg"
+      alt="Moteur"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> À préciser</p>
+      <p><strong>Modèle :</strong> À préciser</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 3 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/5761-18619635.jpg"
+      alt="Moteur"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> À préciser</p>
+      <p><strong>Modèle :</strong> À préciser</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 4 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/5761-19810077.jpg"
+      alt="Moteur"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> À préciser</p>
+      <p><strong>Modèle :</strong> À préciser</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 5 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/9000_2261940893522.jpg"
+      alt="Moteur"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> À préciser</p>
+      <p><strong>Modèle :</strong> À préciser</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 6 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/45770_1.jpg"
+      alt="Moteur"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> À préciser</p>
+      <p><strong>Modèle :</strong> À préciser</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 7 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/48768_1.jpg"
+      alt="Moteur"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> À préciser</p>
+      <p><strong>Modèle :</strong> À préciser</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 8 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/98569-11482442.webp"
+      alt="Moteur"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> À préciser</p>
+      <p><strong>Modèle :</strong> À préciser</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 9 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/9824988_th.jpg"
+      alt="Moteur"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> À préciser</p>
+      <p><strong>Modèle :</strong> À préciser</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 10 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/20160827094808_Foto_Cursor_13___On_Road__3_-scaled-e1593615569132.jpg"
+      alt="Moteur Cursor"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Iveco</p>
+      <p><strong>Modèle :</strong> Cursor</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 11 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/Mercedes-Benz-OM401LA-V6-E2-Mercedes-Benz-ACTROS-MP1-Roumanie_44597_88615331.jpg"
+      alt="Moteur Mercedes-Benz OM401LA"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Mercedes-Benz</p>
+      <p><strong>Modèle :</strong> OM401LA V6</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 12 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/moteur_mercedes_om442la_0.jpg"
+      alt="Moteur Mercedes OM442LA"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Mercedes-Benz</p>
+      <p><strong>Modèle :</strong> OM442LA</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 13 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/moteur_mercedes_om501la_0_0.jpg"
+      alt="Moteur Mercedes OM501LA"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Mercedes-Benz</p>
+      <p><strong>Modèle :</strong> OM501LA</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 14 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/moteur-gaz-oc13-scania.jpg"
+      alt="Moteur Scania OC13"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Scania</p>
+      <p><strong>Modèle :</strong> OC13</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 15 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/moteur.jpg"
+      alt="Moteur"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> À préciser</p>
+      <p><strong>Modèle :</strong> À préciser</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 16 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/moteurcamionjpg_5e1220e932141.jpg"
+      alt="Moteur de camion"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> À préciser</p>
+      <p><strong>Modèle :</strong> Camion</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 17 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/Moturs.jpg"
+      alt="Moteur"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> À préciser</p>
+      <p><strong>Modèle :</strong> À préciser</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 18 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/OM651955-1.jpg"
+      alt="Moteur Mercedes OM651"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Mercedes-Benz</p>
+      <p><strong>Modèle :</strong> OM651</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 19 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/Renault-Premium-400-for-sale-the-Netherlands-Netherlands_8115_5861408543578.jpg"
+      alt="Moteur Renault Premium 400"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Renault</p>
+      <p><strong>Modèle :</strong> Premium 400</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 20 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/S0-5-moteurs-pousses-et-exploites-a-l-extreme-660669.jpg"
+      alt="Moteurs"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> À préciser</p>
+      <p><strong>Modèle :</strong> À préciser</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 21 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/S0-Renault-presente-un-prototype-de-moteur-diesel-deux-temps-99559.jpg"
+      alt="Moteur Renault diesel"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Renault</p>
+      <p><strong>Modèle :</strong> Diesel</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 22 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Cummins-CE-136-C---1754338303309678993_common--25080423114297187800.jpg"
+      alt="Moteur Cummins CE-136-C"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Cummins</p>
+      <p><strong>Modèle :</strong> CE-136-C</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 23 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Cummins-ISBE-4-225---1721822608531269169_big--24072414233775116900.jpg"
+      alt="Moteur Cummins ISBE 4.225"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Cummins</p>
+      <p><strong>Modèle :</strong> ISBE 4.225</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 24 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Cummins-QSB6-7-Motor-Completo-7---1691579052472604402_common--23080914040924942200.jpg"
+      alt="Moteur Cummins QSB6.7"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Cummins</p>
+      <p><strong>Modèle :</strong> QSB6.7</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 25 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-DAF-WS242L---1702288076095593665_common--23121111475593947700.jpg"
+      alt="Moteur DAF WS242L"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> DAF</p>
+      <p><strong>Modèle :</strong> WS242L</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 26 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Mercedes-Benz-OM-401-LA-III1---1524659970296463878_big--18042515375908814900.jpg"
+      alt="Moteur Mercedes OM401 LA"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Mercedes-Benz</p>
+      <p><strong>Modèle :</strong> OM401 LA</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 27 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Mercedes-Benz-OM-441-LA-V6---1530190225274406770_big--18062815461898354100.jpg"
+      alt="Moteur Mercedes OM441 LA V6"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Mercedes-Benz</p>
+      <p><strong>Modèle :</strong> OM441 LA V6</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 28 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Mercedes-Benz-OM-441-V6---1578129602370175558_big--20010411192534293000.jpg"
+      alt="Moteur Mercedes OM441 V6"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Mercedes-Benz</p>
+      <p><strong>Modèle :</strong> OM441 V6</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 29 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Mercedes-Benz-RECONDITIONED---3_common--12102912545238512900.jpg"
+      alt="Moteur Mercedes-Benz reconditionné"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Mercedes-Benz</p>
+      <p><strong>Modèle :</strong> Reconditionné</p>
+      <p><strong>État :</strong> Reconditionné</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 30 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Renault-DCI11-PREMIUM-KERAX---1_common--11092109505880755300.jpg"
+      alt="Moteur Renault DCI11 Premium Kerax"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Renault</p>
+      <p><strong>Modèle :</strong> DCI11 Premium Kerax</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 31 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Renault-Midliner---1721132790184257354_common--24071615262633582800.jpg"
+      alt="Moteur Renault Midliner"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Renault</p>
+      <p><strong>Modèle :</strong> Midliner</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 32 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Renault-Midliner-180---1721131187957025934_common--24071614593944237900.jpg"
+      alt="Moteur Renault Midliner 180"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Renault</p>
+      <p><strong>Modèle :</strong> Midliner 180</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 33 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Renault-Midliner-210-MIDR060226W4---1721136748968909638_common--24071616322171199800.jpg"
+      alt="Moteur Renault Midliner 210"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Renault</p>
+      <p><strong>Modèle :</strong> Midliner 210</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 34 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Renault-Premium-400---1721134009011301413_big--24071615464580450900.jpg"
+      alt="Moteur Renault Premium 400"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Renault</p>
+      <p><strong>Modèle :</strong> Premium 400</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 35 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Renault-Premium-400---1721134009335515558_big--24071615464580450900.jpg"
+      alt="Moteur Renault Premium 400"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Renault</p>
+      <p><strong>Modèle :</strong> Premium 400</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+
+  <!-- PRODUIT 36 -->
+
+  <article class="produit">
+
+    <img
+      src="Corp/spare-part-engine-Scania-DC-16-02---1672650979628629691_common--23010211150289612000.jpg"
+      alt="Moteur Scania DC16"
+    >
+
+    <div class="detail">
+
+      <p><strong>Marque :</strong> Scania</p>
+      <p><strong>Modèle :</strong> DC16</p>
+      <p><strong>État :</strong> Disponible</p>
+      <p><strong>Prix :</strong> Sur demande</p>
+
+      <button
+type="button"
+class="btn-commander"
+data-produit="Moteur Mercedes-Benz OM401LA"
+
+>
+
+<i class="fa-solid fa-cart-shopping"></i>
+Commander
+      </button>
+
+    </div>
+
+  </article>
+
+</section>
+
+  </main>    <!-- ================= FOOTER ================= -->    <footer>  <p>
+  <strong>@Autocorp — Tous droits réservés 2026</strong>
+</p>
+
+<p>
+  <strong>Mail : yacoub0875@gmail.com</strong>
+</p>
+
+<p>
+  <strong>Tél : +225 07 17 51 10 77</strong>
+</p>
+
+  </footer>
+<script src="script.js"></script>
+
+<script src="social.js"></script>
+</body>
+</html>

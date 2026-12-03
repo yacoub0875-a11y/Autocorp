@@ -1,0 +1,466 @@
+/* ==========================================
+   AUTOCORP - ADMINISTRATION
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.admin-header {
+    background: #111827;
+    color: white;
+    padding: 18px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.admin-header h1 {
+    font-size: 24px;
+    margin-bottom: 3px;
+}
+
+.admin-header p {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.btn-deconnexion {
+    border: none;
+    background: #dc2626;
+    color: white;
+
+    padding: 10px 14px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.admin-container {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 20px;
+}
+
+
+/* ==========================================
+   STATISTIQUES
+========================================== */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.stat-icon {
+    font-size: 30px;
+}
+
+.stat-card h3 {
+    font-size: 24px;
+    margin-bottom: 3px;
+}
+
+.stat-card p {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   SECTION COMMANDES
+========================================== */
+
+.commandes-section {
+    background: white;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.section-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.section-header p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.btn-actualiser {
+    border: none;
+
+    background: #2563eb;
+    color: white;
+
+    padding: 10px 15px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   MESSAGE
+========================================== */
+
+.message-admin {
+    display: none;
+
+    padding: 12px;
+
+    margin-bottom: 15px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   LISTE COMMANDES
+========================================== */
+
+.liste-commandes {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.commande-card {
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+
+    padding: 18px;
+
+    background: #fafafa;
+}
+
+.commande-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+.commande-id {
+    font-size: 13px;
+
+    color: #6b7280;
+
+    word-break: break-all;
+}
+
+.commande-client {
+    margin-bottom: 15px;
+}
+
+.commande-client h3 {
+    font-size: 17px;
+
+    margin-bottom: 6px;
+}
+
+.commande-client p {
+    font-size: 14px;
+
+    color: #555;
+
+    margin-bottom: 3px;
+}
+
+
+/* ==========================================
+   PRODUITS
+========================================== */
+
+.produits {
+    border-top: 1px solid #e5e7eb;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    padding: 12px 0;
+
+    margin-bottom: 15px;
+}
+
+.produit-ligne {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 7px 0;
+
+    font-size: 14px;
+}
+
+.produit-nom {
+    font-weight: bold;
+}
+
+.produit-prix {
+    text-align: right;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   TOTAL
+========================================== */
+
+.commande-total {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 15px;
+
+    font-size: 16px;
+}
+
+.commande-total strong {
+    font-size: 18px;
+}
+
+
+/* ==========================================
+   STATUT
+========================================== */
+
+.commande-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+.statut-label {
+    font-weight: bold;
+
+    font-size: 14px;
+}
+
+select {
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    padding: 10px;
+
+    background: white;
+
+    font-size: 14px;
+
+    flex: 1;
+
+    min-width: 180px;
+}
+
+
+/* ==========================================
+   CHARGEMENT
+========================================== */
+
+.chargement {
+    text-align: center;
+
+    padding: 35px;
+
+    color: #6b7280;
+}
+
+
+/* ==========================================
+   AUCUNE COMMANDE
+========================================== */
+
+.aucune-commande {
+    text-align: center;
+
+    padding: 40px 20px;
+
+    color: #6b7280;
+}
+
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .admin-header {
+        padding: 15px;
+    }
+
+    .admin-header h1 {
+        font-size: 20px;
+    }
+
+    .btn-deconnexion {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .admin-container {
+        padding: 12px;
+    }
+
+    .stats {
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+
+        gap: 9px;
+    }
+
+    .stat-icon {
+        font-size: 24px;
+    }
+
+    .stat-card h3 {
+        font-size: 20px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+    }
+
+    .commandes-section {
+        padding: 15px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .btn-actualiser {
+        width: 100%;
+    }
+
+    .commande-card {
+        padding: 14px;
+    }
+
+    .commande-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .produit-ligne {
+        flex-direction: column;
+
+        gap: 3px;
+    }
+
+    .produit-prix {
+        text-align: left;
+    }
+
+    .commande-actions {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    select {
+        width: 100%;
+
+        min-width: 0;
+    }
+}

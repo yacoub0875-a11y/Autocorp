@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AutoCorp - Finaliser ma commande</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+            color: #222;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            background: #111;
+            color: white;
+            padding: 16px 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e30613;
+        }
+
+        .retour {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .retour i {
+            margin-right: 6px;
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .checkout-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 15px;
+        }
+
+        .titre {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .titre h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .titre p {
+            color: #666;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           GRILLE
+        ========================= */
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .bloc {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        .bloc h2 {
+            font-size: 19px;
+            margin-bottom: 18px;
+
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+        }
+
+
+        /* =========================
+           PRODUITS
+        ========================= */
+
+        #commande {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkout-item {
+
+            display: flex;
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 13px;
+
+            background: #f7f7f7;
+
+            border-radius: 8px;
+        }
+
+        .checkout-item img {
+
+            width: 90px;
+            height: 70px;
+
+            object-fit: cover;
+
+            border-radius: 7px;
+        }
+
+        .checkout-item div {
+            flex: 1;
+        }
+
+        .checkout-item h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .checkout-item p {
+            color: #666;
+            font-size: 13px;
+            margin: 3px 0;
+        }
+
+        .checkout-item strong {
+            display: block;
+            margin-top: 8px;
+
+            color: #e30613;
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           TOTAL
+        ========================= */
+
+        #total {
+            margin-top: 18px;
+
+            padding: 16px;
+
+            background: #111;
+            color: white;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           FORMULAIRE
+        ========================= */
+
+        .champ {
+            margin-bottom: 15px;
+        }
+
+        .champ label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .champ input,
+        .champ textarea {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 15px;
+
+            font-family: inherit;
+        }
+
+        .champ input:focus,
+        .champ textarea:focus {
+            border-color: #e30613;
+        }
+
+        .champ textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+
+        /* =========================
+           BOUTONS
+        ========================= */
+
+        .actions {
+
+            margin-top: 20px;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+        .btn {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            font-weight: bold;
+        }
+
+        .btn-valider {
+
+            background: #e30613;
+            color: white;
+        }
+
+        .btn-valider:hover {
+            background: #c9000b;
+        }
+
+        .btn-vider {
+
+            background: #eee;
+            color: #222;
+        }
+
+        .btn-annuler {
+
+            background: #333;
+            color: white;
+
+            display: none;
+        }
+
+
+        /* =========================
+           MESSAGES
+        ========================= */
+
+        #commandeEnregistree {
+
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            background: #e8f8ee;
+
+            border: 1px solid #b7e4c7;
+
+            color: #176b35;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            font-weight: bold;
+        }
+
+        #statutCommande {
+
+            margin-top: 12px;
+
+            text-align: center;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           PANIER VIDE
+        ========================= */
+
+        .panier-vide {
+
+            text-align: center;
+
+            padding: 25px 10px;
+
+            color: #777;
+        }
+
+        .panier-vide i {
+
+            font-size: 40px;
+
+            margin-bottom: 12px;
+
+            color: #ccc;
+        }
+
+        .panier-vide a {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 10px 16px;
+
+            background: #111;
+
+            color: white;
+
+            border-radius: 7px;
+
+            text-decoration: none;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            header {
+                padding: 14px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .checkout-container {
+
+                margin-top: 15px;
+
+                padding: 10px;
+            }
+
+            .titre h1 {
+                font-size: 23px;
+            }
+
+            .checkout-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .bloc {
+                padding: 16px;
+            }
+
+            .checkout-item {
+                align-items: flex-start;
+            }
+
+            .checkout-item img {
+
+                width: 75px;
+                height: 65px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+<div class="autocorp-logo-global" style="text-align:center;padding:10px;background:#fff;">
+  <a href="index.html" aria-label="AutoCorp - Accueil">
+    <img src="images/autocorp_logo.png" alt="AutoCorp - Driven by Future"
+         style="display:block;width:100%;max-width:240px;height:auto;margin:0 auto;">
+  </a>
+</div>
+
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <header>
+
+        <div
+            class="logo"
+            onclick="window.location.href='index.html'"
+        >
+            Auto<span>Corp</span>
+        </div>
+
+
+        <a
+            href="panier.html"
+            class="retour"
+        >
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Retour au panier
+        </a>
+
+    </header>
+
+
+    <!-- =========================
+         CHECKOUT
+    ========================= -->
+
+    <main class="checkout-container">
+
+
+        <div class="titre">
+
+            <h1>
+                Finaliser ma commande
+            </h1>
+
+            <p>
+                Vérifiez votre commande puis renseignez vos informations.
+            </p>
+
+        </div>
+
+
+        <div class="checkout-grid">
+
+
+            <!-- =========================
+                 RÉCAPITULATIF
+            ========================= -->
+
+            <section class="bloc">
+
+                <h2>
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    Votre commande
+
+                </h2>
+
+
+                <div id="commande">
+
+                    <div class="panier-vide">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                        <p>
+                            Votre panier est vide.
+                        </p>
+
+                        <a href="index.html">
+                            Continuer mes achats
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div id="total">
+
+                    Total : Sur demande
+
+                </div>
+
+
+                <div class="actions">
+
+                    <button
+                        type="button"
+                        class="btn btn-vider"
+                        onclick="annulerPanier()"
+                    >
+
+                        <i class="fa-solid fa-trash"></i>
+
+                        Vider le panier
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 CLIENT
+            ========================= -->
+
+            <section class="bloc">
+
+                <h2>
+
+                    <i class="fa-solid fa-user"></i>
+
+                    Informations client
+
+                </h2>
+
+
+                <form
+                    id="checkoutForm"
+                    onsubmit="event.preventDefault(); validerCommande();"
+                >
+
+
+                    <div class="champ">
+
+                        <label for="nom">
+                            Nom complet
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nom"
+                            name="nom"
+                            placeholder="Ex : Yacouba Doumbia"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="champ">
+
+                        <label for="telephone">
+                            Téléphone
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="telephone"
+                            name="telephone"
+                            placeholder="Ex : 07 00 00 00 00"
+                            autocomplete="tel"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="champ">
+
+                        <label for="adresse">
+                            Adresse de livraison
+                        </label>
+
+                        <textarea
+                            id="adresse"
+                            name="adresse"
+                            placeholder="Ex : Cocody, Abidjan..."
+                            autocomplete="street-address"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="actions">
+
+                        <button
+                            type="submit"
+                            class="btn btn-valider"
+                        >
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Confirmer la commande
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="btn btn-annuler"
+                            id="btnAnnulerCommande"
+                            onclick="annulerCommande()"
+                        >
+
+                            <i class="fa-solid fa-ban"></i>
+
+                            Annuler la commande
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- =========================
+                     CONFIRMATION
+                ========================= -->
+
+                <div id="commandeEnregistree">
+
+                    Commande enregistrée avec succès.
+
+                </div>
+
+
+                <div id="statutCommande"></div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         SCRIPT AUTOCORP
+    ========================= -->
+
+    <script src="script.js"></script>
+
+
+    <!-- =========================
+         AFFICHER ANNULATION
+    ========================= -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const commandeId =
+                    localStorage.getItem("commandeId");
+
+                const bouton =
+                    document.getElementById(
+                        "btnAnnulerCommande"
+                    );
+
+                if (commandeId && bouton) {
+
+                    bouton.style.display = "block";
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+<script src="social.js"></script>
+</body>
+
+</html>

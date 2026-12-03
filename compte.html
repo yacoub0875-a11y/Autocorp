@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Mon compte - AutoCorp</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+            padding-bottom: 40px;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 18px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+        main {
+            width: 95%;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+
+        .carte {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .carte h2 {
+            margin-bottom: 18px;
+        }
+
+        .information p {
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button,
+        .bouton {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .deconnexion {
+            background: #c62828;
+            color: white;
+        }
+
+        .accueil {
+            background: #222;
+            color: white;
+        }
+
+        .commande-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 15px;
+        }
+
+        .commande-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        .commande-id {
+            font-size: 12px;
+            color: #777;
+            margin-top: 5px;
+            word-break: break-all;
+        }
+
+        .statut {
+            display: inline-block;
+            padding: 7px 10px;
+            border-radius: 20px;
+            background: #eee;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .livraison {
+            background: #f8f8f8;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .livraison p {
+            margin: 6px 0;
+        }
+
+        .produit {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .produit:last-child {
+            border-bottom: none;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 2px solid #eee;
+            font-size: 18px;
+        }
+
+        .aucune-commande,
+        .message-erreur {
+            padding: 20px;
+            text-align: center;
+            background: #fafafa;
+            border-radius: 8px;
+        }
+
+        .message-erreur {
+            color: #c62828;
+        }
+
+        @media (max-width: 600px) {
+
+            main {
+                width: 92%;
+            }
+
+            .commande-header {
+                flex-direction: column;
+            }
+
+            .produit {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+<div class="autocorp-logo-global" style="text-align:center;padding:10px;background:#fff;">
+  <a href="index.html" aria-label="AutoCorp - Accueil">
+    <img src="images/autocorp_logo.png" alt="AutoCorp - Driven by Future"
+         style="display:block;width:100%;max-width:240px;height:auto;margin:0 auto;">
+  </a>
+</div>
+
+
+    <header>
+        <h1>👤 Mon compte</h1>
+    </header>
+
+
+    <main>
+
+        <!-- ==============================
+             PROFIL
+        =============================== -->
+
+        <section class="carte">
+
+            <h2>👤 Mes informations</h2>
+
+            <div
+                id="informations"
+                class="information"
+            >
+                Chargement...
+            </div>
+
+            <div class="actions">
+
+                <button
+                    type="button"
+                    class="deconnexion"
+                    onclick="deconnecter()"
+                >
+                    🚪 Se déconnecter
+                </button>
+
+                <a
+                    href="index.html"
+                    class="bouton accueil"
+                >
+                    ← Retour à l'accueil
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             COMMANDES
+        =============================== -->
+
+        <section class="carte">
+
+            <h2>📦 Mes commandes</h2>
+
+            <button
+                type="button"
+                id="supprimerArchives"
+                style="margin:12px 0;padding:12px 16px;background:#b42318;color:white;border:0;border-radius:8px;font-weight:bold;"
+            >🗑️ Supprimer les commandes archivées</button>
+
+            <div id="listeCommandes">
+                Chargement des commandes...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        // ==========================================
+        // VARIABLES
+        // ==========================================
+
+        const token =
+            localStorage.getItem("userToken");
+
+        const informations =
+            document.getElementById("informations");
+
+        const listeCommandes =
+            document.getElementById("listeCommandes");
+
+
+        // ==========================================
+        // VÉRIFIER LA CONNEXION
+        // ==========================================
+
+        if (!token) {
+
+            informations.innerHTML = `
+                <p>
+                    ❌ Vous n'êtes pas connecté.
+                </p>
+
+                <p>
+                    Veuillez vous connecter pour
+                    accéder à votre compte.
+                </p>
+            `;
+
+            listeCommandes.innerHTML = `
+                <div class="message-erreur">
+                    ❌ Connexion requise.
+                </div>
+            `;
+
+        } else {
+
+            chargerProfil();
+            chargerCommandes();
+
+        }
+
+
+        // ==========================================
+        // CHARGER LE PROFIL
+        // ==========================================
+
+        async function chargerProfil() {
+
+    try {
+
+        const utilisateur =
+            JSON.parse(
+                localStorage.getItem("user")
+            );
+
+        if (!utilisateur) {
+
+            throw new Error(
+                "Informations utilisateur introuvables."
+            );
+
+        }
+
+        informations.innerHTML = `
+
+            <p>
+                <strong>Nom :</strong>
+                ${echapperHTML(
+                    utilisateur.nom || ""
+                )}
+            </p>
+
+            <p>
+                <strong>Prénom :</strong>
+                ${echapperHTML(
+                    utilisateur.prenom || ""
+                )}
+            </p>
+
+            <p>
+                <strong>Email :</strong>
+                ${echapperHTML(
+                    utilisateur.email || ""
+                )}
+            </p>
+
+            <p>
+                <strong>Téléphone :</strong>
+                ${echapperHTML(
+                    utilisateur.telephone || ""
+                )}
+            </p>
+
+            <p>
+                <strong>Ville :</strong>
+                ${echapperHTML(
+                    utilisateur.ville || ""
+                )}
+            </p>
+
+        `;
+
+    } catch (error) {
+
+        console.error(
+            "Erreur profil :",
+            error
+        );
+
+        informations.innerHTML = `
+            <p>
+                ❌ Impossible de récupérer
+                les informations du compte.
+            </p>
+        `;
+
+    }
+
+}
+
+        // ==========================================
+        // CHARGER LES COMMANDES
+        // ==========================================
+
+        async function chargerCommandes() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/orders",
+                        {
+                            method: "GET",
+
+                            headers: {
+                                "Authorization":
+                                    `Bearer ${token}`
+                            }
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message ||
+                        "Impossible de récupérer les commandes."
+                    );
+
+                }
+
+
+                const commandes =
+                    Array.isArray(data)
+                        ? data
+                        : data.commandes || [];
+
+
+                if (commandes.length === 0) {
+
+                    listeCommandes.innerHTML = `
+                        <div class="aucune-commande">
+                            Vous n'avez aucune commande.
+                        </div>
+                    `;
+
+                    return;
+                }
+
+
+                listeCommandes.innerHTML =
+                    commandes
+                        .map(creerCommande)
+                        .join("");
+
+
+            } catch (error) {
+
+                console.error(
+                    "Erreur commandes :",
+                    error
+                );
+
+                listeCommandes.innerHTML = `
+                    <div class="message-erreur">
+                        ❌ Impossible de charger
+                        vos commandes.
+                    </div>
+                `;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // CRÉER UNE CARTE DE COMMANDE
+        // ==========================================
+
+        function creerCommande(commande) {
+
+            const livraison =
+                commande.livraison || {};
+
+            const produits =
+                commande.produits || [];
+
+
+            const statut =
+                commande.statut ||
+                "en attente";
+
+
+            const listeProduits =
+                produits
+                    .map(produit => {
+
+                        const quantite =
+                            Number(
+                                produit.quantite
+                            ) || 1;
+
+
+                        let prix =
+                            "Sur demande";
+
+
+                        if (
+                            !produit.prixSurDemande &&
+                            produit.prix !== null &&
+                            produit.prix !== undefined
+                        ) {
+
+                            const montant =
+                                Number(produit.prix) *
+                                quantite;
+
+
+                            prix =
+                                montant.toLocaleString(
+                                    "fr-FR"
+                                ) + " FCFA";
+
+                        }
+
+
+                        return `
+
+                            <div class="produit">
+
+                                <span>
+                                    ${echapperHTML(
+                                        produit.nom ||
+                                        "Produit"
+                                    )}
+
+                                    × ${quantite}
+                                </span>
+
+                                <strong>
+                                    ${prix}
+                                </strong>
+
+                            </div>
+
+                        `;
+
+                    })
+                    .join("");
+
+
+            let total =
+                "Sur demande";
+
+
+            if (
+                !commande.totalSurDemande &&
+                commande.total !== null &&
+                commande.total !== undefined
+            ) {
+
+                total =
+                    Number(
+                        commande.total
+                    ).toLocaleString(
+                        "fr-FR"
+                    ) + " FCFA";
+
+            }
+
+
+            const date =
+                commande.createdAt
+                    ? new Date(
+                        commande.createdAt
+                    ).toLocaleString(
+                        "fr-FR"
+                    )
+                    : "Date inconnue";
+
+
+            return `
+
+                <article class="commande-card">
+
+                    <div class="commande-header">
+
+                        <div>
+
+                            <strong>
+                                Commande
+                            </strong>
+
+                            <div class="commande-id">
+                                ${echapperHTML(
+                                    String(
+                                        commande._id ||
+                                        ""
+                                    )
+                                )}
+                            </div>
+
+                        </div>
+
+                        <div>
+
+                            <div class="statut">
+                                ${echapperHTML(
+                                    statut
+                                )}
+                            </div>
+
+                            <div>
+                                ${date}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <h3>
+                        🚚 Livraison
+                    </h3>
+
+
+                    <div class="livraison">
+
+                        <p>
+                            <strong>Nom :</strong>
+                            ${echapperHTML(
+                                livraison.nom ||
+                                "Non renseigné"
+                            )}
+                        </p>
+
+                        <p>
+                            <strong>Téléphone :</strong>
+                            ${echapperHTML(
+                                livraison.telephone ||
+                                "Non renseigné"
+                            )}
+                        </p>
+
+                        <p>
+                            <strong>Adresse :</strong>
+                            ${echapperHTML(
+                                livraison.adresse ||
+                                "Non renseignée"
+                            )}
+                        </p>
+
+                    </div>
+
+
+                    <h3>
+                        🛒 Produits
+                    </h3>
+
+
+                    <div>
+                        ${listeProduits}
+                    </div>
+
+
+                    <div class="total">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <strong>
+                            ${total}
+                        </strong>
+
+                    </div>
+
+                   ${statut === "en attente" ? `
+
+    <button
+        type="button"
+        onclick="annulerCommande('${commande._id}')"
+        style="
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #c62828;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        "
+    >
+        ❌ Annuler la commande
+    </button>
+
+` : ""}
+
+                </article>
+
+            `;
+
+        }
+
+         async function annulerCommande(id) {
+
+    const confirmation =
+        confirm(
+            "Voulez-vous vraiment annuler cette commande ?"
+        );
+
+    if (!confirmation) {
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/orders/${id}/annuler`,
+                {
+                    method: "PUT",
+
+                    headers: {
+                        "Authorization":
+                            `Bearer ${token}`
+                    }
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Impossible d'annuler la commande."
+            );
+
+        }
+
+
+        alert(
+            "✅ Commande annulée avec succès."
+        );
+
+
+        chargerCommandes();
+
+
+    } catch (error) {
+
+        console.error(
+            "Erreur annulation :",
+            error
+        );
+
+        alert(
+            "❌ " + error.message
+        );
+
+    }
+
+}
+
+
+        // ==========================================
+        // DÉCONNEXION
+        // ==========================================
+
+        function deconnecter() {
+
+            localStorage.removeItem(
+                "userToken"
+            );
+
+            localStorage.removeItem(
+                "user"
+            );
+
+            window.location.href =
+                "login.html";
+
+        }
+
+
+
+
+        // ==========================================
+        // PROTECTION HTML
+        // ==========================================
+
+        function echapperHTML(texte) {
+
+            return String(texte)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+    </script>
+
+
+<script>
+        async function supprimerCommandesArchivees() {
+            if (!token) {
+                alert("Connecte-toi pour gérer tes commandes.");
+                return;
+            }
+
+            if (!confirm(
+                "Supprimer définitivement tes commandes annulées et livrées ? Cette action est irréversible."
+            )) {
+                return;
+            }
+
+            const bouton = document.getElementById("supprimerArchives");
+            bouton.disabled = true;
+            bouton.textContent = "Suppression en cours...";
+
+            try {
+                const response = await fetch("/api/orders/archives/supprimer", {
+                    method: "DELETE",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Suppression impossible.");
+                }
+
+                alert(
+                    data.nombreSupprime === 0
+                    ? "Aucune commande archivée à supprimer."
+                    : data.nombreSupprime + " commande(s) archivée(s) supprimée(s)."
+                );
+
+                await chargerCommandes();
+            } catch (error) {
+                console.error("Erreur suppression archives :", error);
+                alert(error.message || "Une erreur est survenue.");
+            } finally {
+                bouton.disabled = false;
+                bouton.textContent = "🗑️ Supprimer les commandes archivées";
+            }
+        }
+
+        document.getElementById("supprimerArchives")
+            ?.addEventListener("click", supprimerCommandesArchivees);
+
+</script>
+
+<script src="social.js"></script>
+</body>
+
+</html>

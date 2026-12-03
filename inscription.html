@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Inscription - AutoCorp</title>
+
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+<div class="autocorp-logo-global" style="text-align:center;padding:10px;background:#fff;">
+  <a href="index.html" aria-label="AutoCorp - Accueil">
+    <img src="images/autocorp_logo.png" alt="AutoCorp - Driven by Future"
+         style="display:block;width:100%;max-width:240px;height:auto;margin:0 auto;">
+  </a>
+</div>
+
+
+  <div class="container">
+
+    <div class="Inscription">
+
+      <div class="login">
+
+        <h2 class="title">Créer un nouveau compte</h2>
+
+        <h1>Auto<span>Corp</span></h1>
+
+        <p>Inscription</p>
+
+      </div>
+
+      <form id="inscriptionForm">
+
+        <div class="identifiants">
+
+          <!-- Nom -->
+          <label for="nom">Nom</label>
+          <input
+            type="text"
+            id="nom"
+            name="nom"
+            placeholder="Votre nom"
+            required
+          >
+
+          <!-- Prénom -->
+          <label for="prenom">Prénom</label>
+          <input
+            type="text"
+            id="prenom"
+            name="prenom"
+            placeholder="Votre prénom"
+            required
+          >
+
+          <!-- Ville -->
+          <label for="ville">Ville</label>
+          <input
+            type="text"
+            id="ville"
+            name="ville"
+            placeholder="Entrez votre ville"
+            required
+          >
+
+          <!-- Email -->
+          <label for="email">Adresse Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="exemple@gmail.com"
+            autocomplete="email"
+            required
+          >
+
+          <!-- Mot de passe -->
+          <label for="password">Mot de passe</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Votre mot de passe"
+            autocomplete="new-password"
+            required
+          >
+
+          <!-- Confirmation -->
+          <label for="confirmPassword">
+            Confirmez votre mot de passe
+          </label>
+
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Confirmez votre mot de passe"
+            autocomplete="new-password"
+            required
+          >
+
+          <!-- Téléphone -->
+          <label for="telephone">
+            Numéro de téléphone
+          </label>
+
+          <input
+            type="tel"
+            id="telephone"
+            name="telephone"
+            placeholder="+225 07 00 00 00 00"
+            autocomplete="tel"
+            required
+          >
+
+          <!-- Bouton -->
+          <button type="submit">
+            Enregistrer
+          </button>
+
+        </div>
+
+      </form>
+
+      <div class="link-2">
+
+        <p>
+          Vous avez déjà un compte ?
+          <a href="login.html">Se connecter</a>
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="auth.js"></script>
+
+
+<script src="social.js"></script>
+</body>
+</html>
